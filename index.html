@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lutful-Mannan Ghazal | Cybersecurity Analyst</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080d14;
+      --bg2: #0d1520;
+      --bg3: #111d2e;
+      --border: #1e3a5f;
+      --accent: #00c8ff;
+      --accent2: #0af5a0;
+      --accent3: #f5a623;
+      --text: #cdd9e8;
+      --text-dim: #6b8aad;
+      --text-bright: #eaf4ff;
+      --danger: #ff4d6d;
+      --font-mono: 'Share Tech Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+      --font-display: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.5;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(8,13,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--accent2); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent2);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+
+    .hero-tag::before { content: '> '; color: var(--accent); }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 7vw, 86px);
+      font-weight: 800;
+      color: var(--text-bright);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.35s;
+    }
+
+    h1 .accent-name { color: var(--accent); }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent3);
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.5s;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      color: var(--text-dim);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.65s;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.8s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover { background: #33d4ff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,200,255,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-outline:hover { background: rgba(0,200,255,0.07); transform: translateY(-2px); }
+
+    /* Status badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10,245,160,0.07);
+      border: 1px solid rgba(10,245,160,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent2);
+      margin-bottom: 32px;
+      width: fit-content;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.1s;
+    }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-label::before { content: '// '; }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-bright);
+      margin-bottom: 48px;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg2); border-radius: 0; width: 100%; max-width: 100%; padding: 80px 0; }
+    #skills .inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-card-icon {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: rgba(0,200,255,0.07);
+      color: var(--text-dim);
+      border: 1px solid rgba(0,200,255,0.12);
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 32px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .timeline-item:last-child { border-bottom: none; }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      padding-top: 4px;
+      line-height: 1.6;
+    }
+
+    .timeline-date .company {
+      color: var(--accent3);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .timeline-content h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 10px;
+    }
+
+    .timeline-content p {
+      color: var(--text-dim);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .project-card:hover { border-color: rgba(0,200,255,0.4); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-type {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent2);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 13.5px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    /* ── CERTS ── */
+    #certs { background: var(--bg2); width: 100%; max-width: 100%; padding: 80px 0; }
+    #certs .inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .cert-card:hover { border-color: var(--accent3); }
+
+    .cert-icon {
+      width: 38px; height: 38px;
+      border-radius: 6px;
+      background: rgba(245,166,35,0.1);
+      border: 1px solid rgba(245,166,35,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .cert-info h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+
+    .cert-info span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 200px;
+      background: radial-gradient(ellipse, rgba(0,200,255,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-box h2 { margin-bottom: 12px; }
+
+    .contact-box p {
+      color: var(--text-dim);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      font-size: 15px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px 48px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── TERMINAL BLINK ── */
+    .cursor {
+      display: inline-block;
+      width: 10px; height: 1.1em;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      animation: blink 1.1s step-end infinite;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      nav ul { gap: 16px; }
+      #hero, section { padding: 80px 24px 60px; }
+      #skills .inner, #certs .inner { padding: 0 24px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .contact-box { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LMG<span>://</span>portfolio</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="about">
+  <section id="hero">
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      Open to Internship Opportunities
+    </div>
+
+    <div class="hero-tag">junior cybersecurity analyst</div>
+
+    <h1><span class="accent-name">Lutful-Mannan</span><br>Ghazal<span class="cursor"></span></h1>
+
+    <div class="hero-subtitle">[ Blue Team &nbsp;·&nbsp; Threat Detection &nbsp;·&nbsp; Network Security &nbsp;·&nbsp; ISC2 CC ]</div>
+
+    <p class="hero-desc">
+      Aspiring cybersecurity analyst transitioning from international education operations — where managing sensitive data sparked a passion for protecting it. Building Blue Team skills through hands-on labs, certifications, and real-world compliance work.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">&#9993; Get In Touch</a>
+      <a href="#projects" class="btn btn-outline">&#128196; View Projects</a>
+      <a href="https://linkedin.com/in/lutful-mannan-ghazal-907aab1b6" target="_blank" class="btn btn-outline">in LinkedIn</a>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div class="inner">
+    <p class="section-label reveal">Technical Skills</p>
+    <h2 class="reveal">What I Work With</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🛡️</div>
+        <h3>Blue Team & Defense</h3>
+        <div class="skill-tags">
+          <span class="tag">Threat Detection</span>
+          <span class="tag">SIEM Basics</span>
+          <span class="tag">Incident Analysis</span>
+          <span class="tag">Phishing Defense</span>
+          <span class="tag">Access Control</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🔬</div>
+        <h3>Network Analysis</h3>
+        <div class="skill-tags">
+          <span class="tag">Wireshark</span>
+          <span class="tag">Nmap</span>
+          <span class="tag">Port Enumeration</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">Traffic Analysis</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🐧</div>
+        <h3>Systems & CLI</h3>
+        <div class="skill-tags">
+          <span class="tag">Linux CLI</span>
+          <span class="tag">Bash</span>
+          <span class="tag">Windows</span>
+          <span class="tag">File Permissions</span>
+          <span class="tag">Process Management</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🔒</div>
+        <h3>Security Principles</h3>
+        <div class="skill-tags">
+          <span class="tag">Risk Management</span>
+          <span class="tag">Data Compliance</span>
+          <span class="tag">CIA Triad</span>
+          <span class="tag">Vuln Assessment</span>
+          <span class="tag">Security Frameworks</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">💻</div>
+        <h3>Development</h3>
+        <div class="skill-tags">
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">C#</span>
+          <span class="tag">ASP.NET</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🧠</div>
+        <h3>Platforms & Labs</h3>
+        <div class="skill-tags">
+          <span class="tag">TryHackMe</span>
+          <span class="tag">LetsDefend</span>
+          <span class="tag">Forage</span>
+          <span class="tag">Coursera</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Work History</p>
+  <h2 class="reveal">Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">
+        Jan 2026 – Present
+        <span class="company">TryHackMe</span>
+        Remote
+      </div>
+      <div class="timeline-content">
+        <h3>Cybersecurity Trainee</h3>
+        <p>Completed structured hands-on labs covering networking, system security, and threat detection. Performed network scanning with Nmap, analysed traffic with Wireshark, and conducted vulnerability assessments in simulated environments. Documented all lab findings and key learnings.</p>
+        <div class="timeline-tags">
+          <span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">Linux CLI</span><span class="tag">Threat Detection</span><span class="tag">Vuln Assessment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">
+        Oct 2025 – Present
+        <span class="company">Great Adventure International</span>
+        Lagos · Hybrid
+      </div>
+      <div class="timeline-content">
+        <h3>Study Abroad Associate — Data Handling & Security</h3>
+        <p>Managed sensitive student data including personal identification and academic records, ensuring confidentiality and compliance. Coordinated secure information exchange with international institutions and maintained structured digital records to minimise data loss risks.</p>
+        <div class="timeline-tags">
+          <span class="tag">Data Compliance</span><span class="tag">Secure Record-Keeping</span><span class="tag">Data Integrity</span><span class="tag">Regulatory Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">
+        Nov 2022 – Jan 2023
+        <span class="company">Tpapy Educational Consult</span>
+      </div>
+      <div class="timeline-content">
+        <h3>Front-End Developer (Team Member)</h3>
+        <p>Built a front-end application consuming REST API endpoints. Developed a CRUD application for database management and resolved bugs in an existing web application.</p>
+        <div class="timeline-tags">
+          <span class="tag">JavaScript</span><span class="tag">REST API</span><span class="tag">CRUD</span><span class="tag">Bug Fixing</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Portfolio</p>
+  <h2 class="reveal">Projects & Labs</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-type">Network Security · TryHackMe</div>
+      <h3>Network Scanning & Enumeration</h3>
+      <p>Performed active reconnaissance using Nmap across multiple simulated environments to identify open ports, running services, and OS fingerprints. Documented findings in structured reports.</p>
+      <div class="skill-tags">
+        <span class="tag">Nmap</span><span class="tag">Port Scanning</span><span class="tag">Enumeration</span><span class="tag">Reporting</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">Traffic Analysis · TryHackMe</div>
+      <h3>Wireshark Traffic Analysis</h3>
+      <p>Captured and dissected network packets in lab environments to identify suspicious patterns, anomalous connections, and potential indicators of compromise (IOCs).</p>
+      <div class="skill-tags">
+        <span class="tag">Wireshark</span><span class="tag">Packet Analysis</span><span class="tag">IOC Detection</span><span class="tag">TCP/IP</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">Threat Awareness · Forage / Mastercard</div>
+      <h3>Phishing Awareness Presentation</h3>
+      <p>Designed and delivered a detailed phishing awareness presentation as part of Mastercard's Cybersecurity Job Simulation — covering identification, attack vectors, and organisational defence strategies.</p>
+      <div class="skill-tags">
+        <span class="tag">Phishing</span><span class="tag">Security Awareness</span><span class="tag">Communication</span><span class="tag">Threat Analysis</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">Incident Response · LetsDefend</div>
+      <h3>SOC Alert Investigations</h3>
+      <p>Practised Blue Team operations on LetsDefend — triaging alerts, investigating security events, and following SOC analyst workflows. Earned "First Blood" and "Network Cable" achievement badges.</p>
+      <div class="skill-tags">
+        <span class="tag">LetsDefend</span><span class="tag">Alert Triage</span><span class="tag">SOC Workflow</span><span class="tag">Incident Response</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">Vulnerability Assessment · TryHackMe</div>
+      <h3>Basic Vulnerability Assessments</h3>
+      <p>Conducted guided vulnerability assessments across simulated environments, identifying weaknesses, evaluating risk, and proposing mitigations based on CVSS severity scoring.</p>
+      <div class="skill-tags">
+        <span class="tag">Vuln Scanning</span><span class="tag">CVSS</span><span class="tag">Risk Evaluation</span><span class="tag">Mitigation</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">Data Security · Great Adventure International</div>
+      <h3>Secure Data Handling Framework</h3>
+      <p>Developed and applied structured workflows for managing sensitive student personal and academic data in compliance with international institutional requirements, minimising exposure and ensuring auditability.</p>
+      <div class="skill-tags">
+        <span class="tag">Data Privacy</span><span class="tag">Compliance</span><span class="tag">Documentation</span><span class="tag">Access Control</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<div id="certs">
+  <div class="inner">
+    <p class="section-label reveal">Credentials</p>
+    <h2 class="reveal">Certifications</h2>
+    <div class="certs-grid">
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>ISC2 Certified in Cybersecurity (CC)</h4>
+          <span>ISC2</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>Foundations of Cybersecurity</h4>
+          <span>Google / Coursera · Mar 2025</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>Play It Safe: Manage Security Risks</h4>
+          <span>Google / Coursera · Aug 2025</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>Introduction to Cybersecurity</h4>
+          <span>Cisco · Mar 2025</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>Mastercard Cybersecurity Job Simulation</h4>
+          <span>Forage · Jul 2025</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>First Blood + Network Cable</h4>
+          <span>LetsDefend · Jul 2025</span>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <h4>Customer Service Job Simulation</h4>
+          <span>Forage Academy · Jul 2025</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <p class="section-label" style="text-align:center; margin-bottom:12px;">Let's Connect</p>
+    <h2>Open to Internship Roles</h2>
+    <p>I'm actively looking for Blue Team, SOC Analyst, or Security Operations internship opportunities. If you're hiring or know someone who is — let's talk.</p>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/lutful-mannan-ghazal-907aab1b6" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
+      <a href="https://tryhackme.com" target="_blank" class="btn btn-outline">TryHackMe</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Lutful-Mannan Ghazal</span> &nbsp;·&nbsp; Junior Cybersecurity Analyst &nbsp;·&nbsp; Ikeja, Lagos, Nigeria &nbsp;·&nbsp; ISC2 CC
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav active link highlight
+  const sections = document.querySelectorAll('section, [id]');
+  const navLinks = document.querySelectorAll('nav ul a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
